@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme {
+  --color-tinta:#2f3b41; --color-ardosia:#5a6e79; --color-linho:#baa9a2; --color-nevoa:#eef0f0;
+  --color-background:#fff; --color-foreground:#2f3b41;
+  --color-primary:#5a6e79; --color-primary-foreground:#fff;
+  --color-accent:#eef0f0; --color-border:#baa9a2; --color-ring:#5a6e79;
+  --font-sans:'Open Sans',system-ui,sans-serif; --font-serif:'Playfair Display',Georgia,serif;
+  --breakpoint-md:56.25rem;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* O Radix esconde a barra de rolagem da lista; aqui ela volta a aparecer */
+[data-slot="select-viewport"]{scrollbar-width:thin!important;scrollbar-color:#baa9a2 transparent;-ms-overflow-style:auto!important}
+[data-slot="select-viewport"]::-webkit-scrollbar{display:block!important;width:8px}
+[data-slot="select-viewport"]::-webkit-scrollbar-thumb{background:#baa9a2;border-radius:8px}
+
+/* Animações do menu lateral (Sheet) */
+@keyframes sheet-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes sheet-out{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
