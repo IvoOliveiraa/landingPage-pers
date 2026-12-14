@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '@/components/icon'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
-import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -22,7 +21,7 @@ const derivar = (e: Estado) => {
 const Rotulo = ({ children }: { children: ReactNode }) => <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-white/70">{children}</span>
 
 export function Provador() {
-  const [e, setE] = useState<Estado>({ tipo: 'solar', cor: 'Branca', sala: 'sala', noite: false, abrir: 0.35, parede: 'auto' })
+  const [e, setE] = useState<Estado>({ tipo: 'solar', cor: 'Branca', sala: 'sala', abrir: 0.35, parede: 'auto' })
   const [fotos, setFotos] = useState<Foto[]>([])
   const [status, setStatus] = useState('Montando o ambiente…')
   const [dica, setDica] = useState(true)
@@ -66,9 +65,6 @@ export function Provador() {
             <canvas ref={canvas} id="cena" aria-label="Ambiente em 3D com a persiana escolhida. Arraste para olhar em volta." onPointerDown={() => setDica(false)} className="block size-full cursor-grab touch-pan-y" />
             <p id="status" className="absolute inset-x-4 bottom-4 text-tinta empty:hidden">{status}</p>
             {dica && <p className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-3 py-1.5 text-xs text-white">Arraste para olhar em volta</p>}
-            <Toggle pressed={e.noite} onPressedChange={v => mudar({ noite: v }, 'luz')} aria-label="Alternar entre dia e noite" className="absolute left-3 top-3 z-1 gap-2 rounded-full border-0 bg-black/55 px-4 text-white backdrop-blur data-[state=on]:bg-white data-[state=on]:text-tinta md:min-h-10">
-              <Icon name={e.noite ? 'moon-stars' : 'sun'} />{e.noite ? 'Noite' : 'Dia'}
-            </Toggle>
             {foto && (
               <Dialog>
                 <DialogTrigger asChild>

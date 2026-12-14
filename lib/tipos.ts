@@ -1,6 +1,6 @@
 export type Cor = { nome: string; hex: string; foto: number }
 export type Tipo = { nome: string; controle: string; forma: string; cores: Cor[] }
-export type Estado = { tipo: string; cor: string; sala: 'sala' | 'casal' | 'solteiro'; noite: boolean; abrir: number; parede: string }
+export type Estado = { tipo: string; cor: string; sala: 'sala' | 'casal' | 'solteiro'; abrir: number; parede: string }
 export const tipos: Record<string, Tipo> = {
  "pvc": {
   "nome": "Persiana vertical de Pvc",
