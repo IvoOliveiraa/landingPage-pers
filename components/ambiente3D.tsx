@@ -37,8 +37,8 @@ export function Provador() {
     let vivo = true
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
     // O 3D só é carregado quando a seção está perto de aparecer na tela
-    const io = new IntersectionObserver(([x]) => {
-      if (!x.isIntersecting) return
+    const io = new IntersectionObserver(avisos => {
+      if (!avisos.some(a => a.isIntersecting)) return
       io.disconnect()
       import('@/lib/sala3d').then(m => {
         if (!vivo || !canvas.current) return
