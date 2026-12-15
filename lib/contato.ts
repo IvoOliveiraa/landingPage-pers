@@ -1,0 +1,3 @@
+export const WHATSAPP = '5521992379058'
+export const WHATSAPP_FLUTUANTE = '5521995274139'
+export const LOGO_H = 112

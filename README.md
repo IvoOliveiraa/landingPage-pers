@@ -1,25 +1,13 @@
-# LandingPage-Pers
+# LandingPage-Pers (Next.js)
 
-Este repositório contém o código-fonte de uma **Landing page**, site responsivo e otimizado para SEO.
+Landing page da Paulo das Persianas com provador 3D.
 
-## ✨ Funcionalidades
-- Design responsivo e otimizado para dispositivos móveis.
-- SEO estruturado com **meta tags** e **Schema.org**.
-- Integração com **Google Analytics** para monitoramento de acessos.
-- Carregamento dinâmico de produtos via **JSON** e **JavaScript assíncrono**.
+**Stack:** Next.js 15 (export estático), TypeScript, Tailwind CSS 4, componentes shadcn/ui, Three.js e GSAP.
 
-## 🛠 Tecnologias Utilizadas
-- **HTML5, CSS3 e JavaScript**
-- **Google Analytics**
-- **Schema.org** para marcação estruturada
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # gera o site estático em ./out
+```
 
-## 🛢 Como Rodar o Projeto
-1. Clone este repositório:
-   ```sh
-   git clone https://github.com/seuusuario/landingPage-pers.git
-   ```
-2. Navegue até a pasta do projeto:
-   ```sh
-   cd landingPage-pers
-   ```
-3. Abra o arquivo `index.html` no navegador.
+Novos componentes shadcn: `npx shadcn@latest add <componente>` (o `components.json` já está configurado).
