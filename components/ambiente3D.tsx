@@ -50,7 +50,7 @@ export function Provador() {
     if (secao.current) io.observe(secao.current)
     return () => { vivo = false; io.disconnect(); cena.current?.destruir(); cena.current = null }
   }, [])
-  const msg = `Olá! Quero um orçamento: persiana/cortina ${tipos[d.tipo].nome}, cor ${d.cor}, para ${salas[d.sala]}.`
+  const msg = `Olá! Gostaria de fazer um orçamento da ${tipos[d.tipo].nome}, cor ${d.cor}, para ${salas[d.sala]}.`
   const legendaFoto = `Foto real: ${tipos[d.tipo].nome}, ${d.cor.toLowerCase()}`
 
   return (
