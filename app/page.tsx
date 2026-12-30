@@ -1,4 +1,5 @@
 import { Header } from '@/components/header'
+import { Galeria } from '@/components/galeria'
 import { Provador } from '@/components/ambiente3D'
 import { Icon } from '@/components/icon'
 import { Button } from '@/components/ui/button'
@@ -30,6 +31,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <Galeria />
         <Provador />
       </main>
       <footer className="bg-ardosia px-[5vw] py-4 text-center text-[.95rem] text-white">

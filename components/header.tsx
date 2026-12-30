@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { LOGO_H, WHATSAPP } from '@/lib/contato'
 
-const links = [['#home', 'Home'], ['#ambiente', 'Ambiente 3D']]
+const links = [['#home', 'Home'], ['#modelos', 'Modelos'], ['#ambiente', 'Ambiente 3D']]
 const redes = [
   ['whatsapp', `http://wa.me/${WHATSAPP}`, 'WhatsApp'],
   ['instagram', 'https://www.instagram.com/paulo.persianas.1/', 'Instagram'],
