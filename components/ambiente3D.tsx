@@ -139,7 +139,7 @@ export function Provador() {
               </Select>
             </div>
             <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-1 lg:justify-end">
-              <Button asChild size="lg" className="w-full"><a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`}>Pedir orçamento desta persiana</a></Button>
+              <Button asChild size="lg" className="w-full"><a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`}>Pedir orçamento desse modelo</a></Button>
               <small className="text-white/60">Simulação ilustrativa. Cores e texturas reais são confirmadas na visita.</small>
             </div>
           </div>
