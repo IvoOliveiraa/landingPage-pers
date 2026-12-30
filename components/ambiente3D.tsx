@@ -18,21 +18,23 @@ const derivar = (e: Estado) => {
   const c = t.cores.find(x => x.nome === e.cor) ?? t.cores[0]
   return { ...e, cor: c.nome, hex: c.hex, forma: t.forma, foto: c.foto }
 }
-const Rotulo = ({ children }: { children: ReactNode }) => <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-white/70">{children}</span>
+const Rotulo = ({ children }: { children: ReactNode }) => <span className="mb-2 block text-sm font-bold text-white">{children}</span>
 
 export function Provador() {
   const [e, setE] = useState<Estado>({ tipo: 'solar', cor: 'Branca', sala: 'sala', abrir: 0.35, parede: 'auto' })
   const [fotos, setFotos] = useState<Foto[]>([])
   const [status, setStatus] = useState('Montando o ambiente…')
   const [dica, setDica] = useState(true)
+  const [escolheu, setEscolheu] = useState(false) // o destaque some depois da primeira escolha
   const secao = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null)
   const cena = useRef<Cena | null>(null), atual = useRef(e)
   const d = derivar(e), foto = fotos[d.foto]
   const mudar = (p: Partial<Estado>, o: string) => {
+    if (o === 'tipo' || o === 'cor') setEscolheu(true)
     const n = derivar({ ...atual.current, ...p })
     atual.current = n; setE(n); cena.current?.atualizar(n, o)
   }
-  useEffect(() => { fetch('/produtos.json').then(r => r.json()).then(setFotos).catch(() => {}) }, [])
+  useEffect(() => { fetch('/produtos.json').then(r => r.json()).then(setFotos).catch(() => { }) }, [])
   useEffect(() => {
     let vivo = true
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -64,7 +66,7 @@ export function Provador() {
           <div className="sticky top-(--hh,64px) z-3 h-[50svh] min-h-75 overflow-hidden rounded-xl bg-nevoa shadow-[0_24px_60px_#0007] md:h-[min(56svh,640px)]">
             <canvas ref={canvas} id="cena" aria-label="Ambiente em 3D com a persiana escolhida. Arraste para olhar em volta." onPointerDown={() => setDica(false)} className="block size-full cursor-grab touch-pan-y" />
             <p id="status" className="absolute inset-x-4 bottom-4 text-tinta empty:hidden">{status}</p>
-            {dica && <p className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-3 py-1.5 text-xs text-white">Arraste para olhar em volta</p>}
+            {dica && <p className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-3 py-1.5 text-xs text-white">Arraste a imagem para olhar em volta</p>}
             {foto && (
               <Dialog>
                 <DialogTrigger asChild>
@@ -86,29 +88,35 @@ export function Provador() {
             )}
           </div>
           <div className="mt-5 grid gap-5 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 sm:grid-cols-2 md:p-5 lg:grid-cols-3 lg:gap-x-8">
-            <div><Rotulo>Modelo</Rotulo>
-              <Select value={e.tipo} onValueChange={v => mudar({ tipo: v }, 'tipo')}>
-                <SelectTrigger aria-label="Modelo"><SelectValue /></SelectTrigger>
-                <SelectContent>{Object.entries(tipos).map(([k, t]) => <SelectItem key={k} value={k}>{t.nome}</SelectItem>)}</SelectContent>
-              </Select>
+            <p className="rounded-lg bg-[#f2b84b] px-4 py-3 text-center text-base font-bold leading-snug text-tinta sm:col-span-2 lg:col-span-3">
+              <span aria-hidden>👇 </span><span className="md:hidden">Toque</span><span className="hidden md:inline">Clique</span> nas opções abaixo para trocar a persiana, a cor, o ambiente e a cor da parede, ou para abrir e fechar a persiana.
+            </p>
+            <div><Rotulo>Escolha a persiana</Rotulo>
+              <div className="relative">
+                {!escolheu && <span aria-hidden className="pointer-events-none absolute -inset-1 rounded-lg ring-4 ring-[#f2b84b] motion-safe:animate-pulse" />}
+                <Select value={e.tipo} onValueChange={v => mudar({ tipo: v }, 'tipo')}>
+                  <SelectTrigger aria-label="Modelo"><SelectValue /></SelectTrigger>
+                  <SelectContent>{Object.entries(tipos).map(([k, t]) => <SelectItem key={k} value={k}>{t.nome}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
             </div>
-            <div><Rotulo>Cor · <span className="normal-case">{d.cor}</span></Rotulo>
+            <div><Rotulo>Escolha a cor: {d.cor}</Rotulo>
               <ToggleGroup type="single" value={d.cor} onValueChange={v => v && mudar({ cor: v }, 'cor')} className="gap-2.5">
                 {tipos[d.tipo].cores.map(c => (
                   <ToggleGroupItem key={c.nome} value={c.nome} aria-label={c.nome} title={c.nome} style={{ background: c.hex }} className="size-11 rounded-full p-0 data-[state=on]:border-linho data-[state=on]:bg-transparent data-[state=on]:outline-2 data-[state=on]:outline-offset-2 data-[state=on]:outline-white md:size-10 md:min-h-0" />
                 ))}
               </ToggleGroup>
             </div>
-            <div><Rotulo>{tipos[d.tipo].controle} · <span className="normal-case">{Math.round(e.abrir * 100)}%</span></Rotulo>
+            <div><Rotulo>{tipos[d.tipo].controle}: arraste a bolinha ({Math.round(e.abrir * 100)}%)</Rotulo>
               <Slider aria-label={tipos[d.tipo].controle} min={0} max={100} step={1} value={[Math.round(e.abrir * 100)]} onValueChange={([v]) => mudar({ abrir: v / 100 }, 'abrir')} />
             </div>
-            <div><Rotulo>Ambiente</Rotulo>
+            <div><Rotulo>Escolha o ambiente</Rotulo>
               <Select value={e.sala} onValueChange={v => mudar({ sala: v as Estado['sala'] }, 'sala')}>
                 <SelectTrigger aria-label="Ambiente"><SelectValue /></SelectTrigger>
                 <SelectContent>{Object.entries(salas).map(([k, n]) => <SelectItem key={k} value={k}>{n[0].toUpperCase() + n.slice(1)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div><Rotulo>Parede</Rotulo>
+            <div><Rotulo>Escolha a cor da parede</Rotulo>
               <Select value={e.parede} onValueChange={v => mudar({ parede: v }, 'parede')}>
                 <SelectTrigger aria-label="Cor da parede"><SelectValue /></SelectTrigger>
                 <SelectContent>{paredes.map(([k, n]) => <SelectItem key={k} value={k}>{k !== 'auto' && <span className="mr-2 inline-block size-3.5 shrink-0 rounded-full border border-black/20 align-middle" style={{ background: k }} />}{n}</SelectItem>)}</SelectContent>
