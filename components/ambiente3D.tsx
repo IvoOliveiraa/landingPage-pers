@@ -20,6 +20,24 @@ const derivar = (e: Estado) => {
 }
 const Rotulo = ({ children }: { children: ReactNode }) => <span className="mb-2 block text-sm font-bold text-white">{children}</span>
 
+// Some a foto anterior na troca; mostra o carregamento e permite tentar de novo se falhar
+function FotoReal({ foto, className, caixa }: { foto: Foto; className: string; caixa: string }) {
+  const [estado, setEstado] = useState<'carregando' | 'ok' | 'erro'>('carregando')
+  const [tentativa, setTentativa] = useState(0)
+  const tentar = () => { setEstado('carregando'); setTentativa(t => t + 1) }
+  return (
+    <span className={`relative block overflow-hidden rounded-md bg-linho ${caixa}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={tentativa} src={foto.imagem} alt={foto.alt} decoding="async" onLoad={() => setEstado('ok')} onError={() => setEstado('erro')} className={`${className} ${estado === 'ok' ? '' : 'opacity-0'}`} />
+      {estado !== 'ok' && (
+        <span role={estado === 'erro' ? 'button' : 'status'} onClick={estado === 'erro' ? ev => { ev.preventDefault(); ev.stopPropagation(); tentar() } : undefined} className="absolute inset-0 grid place-items-center p-1 text-center text-xs font-semibold text-tinta">
+          {estado === 'erro' ? 'Falhou. Toque para tentar de novo' : 'Carregando foto…'}
+        </span>
+      )}
+    </span>
+  )
+}
+
 export function Provador() {
   const [e, setE] = useState<Estado>({ tipo: 'solar', cor: 'Branca', sala: 'sala', abrir: 0.35, parede: 'auto' })
   const [fotos, setFotos] = useState<Foto[]>([])
@@ -71,8 +89,7 @@ export function Provador() {
               <Dialog>
                 <DialogTrigger asChild>
                   <button type="button" aria-label="Ampliar a foto real" className="absolute right-3 top-3 z-1 w-[min(30%,120px)] cursor-zoom-in rounded-lg bg-white p-1.5 text-left text-xs leading-tight text-tinta shadow-[0_8px_24px_#0005] transition-transform hover:scale-[1.03] md:w-[min(26%,200px)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={foto.imagem} alt={foto.alt} loading="lazy" decoding="async" className="block aspect-4/3 w-full rounded-md object-cover" />
+                    <FotoReal key={foto.imagem} foto={foto} caixa="aspect-4/3 w-full" className="block size-full object-cover" />
                     <span className="hidden pt-1.5 font-semibold md:block">{legendaFoto}</span>
                     <span className="hidden text-[11px] text-ardosia md:block">Clique para ampliar</span>
                     <Icon name="arrows-angle-expand" className="absolute right-2.5 top-2.5 size-6 rounded-full bg-black/65 p-1 text-white" />
@@ -80,8 +97,7 @@ export function Provador() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogTitle className="sr-only">Foto real ampliada</DialogTitle>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={foto.imagem} alt={foto.alt} className="mx-auto block max-h-[70svh] w-full rounded-md object-contain" />
+                  <FotoReal key={foto.imagem} foto={foto} caixa="h-[60svh] w-full" className="block size-full object-contain" />
                   <p className="mt-2.5 text-center font-semibold">{legendaFoto}</p>
                 </DialogContent>
               </Dialog>
